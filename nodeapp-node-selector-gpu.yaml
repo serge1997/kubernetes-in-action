@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nodeapp
+  labels:
+    app: nodeapp
+spec:
+  nodeSelector:
+    gpu: "true"
+  containers:
+    - name: nodeapp
+      image: serge1997/nodeapp:1.0
+      ports:
+        - containerPort: 3005
+          protocol: TCP
