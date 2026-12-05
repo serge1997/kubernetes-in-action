@@ -5,11 +5,8 @@ metadata:
 spec:
   replicas: 3
   selector:
-    matchExpressions:
-      - key: app
-        operator: In
-        values:
-          - nodeapp
+    matchLabels:
+      app: nodeapp
     template:
       metadata:
         labels:
