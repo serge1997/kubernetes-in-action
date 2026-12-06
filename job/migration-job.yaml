@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migration-job
+spec:
+  ttlSecondsAfterFinished: 120 #delete the job + pod 120 seconds after conclusion
+  activeDeadlineSeconds: 300 #job will be terminated after 300 seconds - if the job is still running then it will be terminated and marked as failed as deadline exceeded error
+  backoffLimit: 3 #job will be retried 3 times if it fails before it is marked as failed
+  template:
+    metadata:
+      labels:
+        app: migration-job
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migration-job
+          image: luksa/batch-job
+          command: php artisan migrate --force #example

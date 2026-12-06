@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Job
+metadata:
+  name: multiple-completion-parallel-job
+spec:
+  completions: 5 #number of pods to be created for the job
+  completionMode: Indexed #each pod will have an index from 0 to 4
+  parallelism: 2
+  backoffLimit: 4 #job will be retried 3 times if it fails before it is marked as failed
+  ttlSecondsAfterFinished: 100 #delete the job + pods 120 seconds after conclusion
+  activeDeadlineSeconds: 3600 #job will be terminated after 3600 seconds - if the job is still running then it will be terminated and marked as failed as deadline exceeded error
+  template:
+    metadata:
+      labels:
+        app: multiple-completion-parallel-job
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: multiple-completion-parallel-job
+          image: image-name:tag
