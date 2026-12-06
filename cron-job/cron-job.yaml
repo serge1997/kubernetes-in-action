@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: job-every-15-minutes
+spec: #cronjob spec
+  schedule: "*/15 * * * *" #every 15 minutes
+  concurrencyPolicy: Forbid #if the previous job is still running then the next job will not be started
+  successfulJobsHistoryLimit: 2 #keep the last 2 successful jobs - default 3
+  failedJobsHistoryLimit: 2 #keep the last 2 failed jobs - default 1
+  jobTemplate:
+    spec: #job spec
+      backoffLimit: 3 #job will be retried 3 times if it fails before it is marked as failed
+      activeDeadlineSeconds: 1200 #job will be terminated after 1200 seconds (20min) - if the job is still running then it will be terminated and marked as failed as deadline exceeded error
+      template:
+        metadata:
+          labels:
+            app: job-every-15-minutes
+        spec: #pod spec
+          restartPolicy: OnFailure
+          containers:
+            - name: job-every-15-minutes
+              image: luksa/batch-job
+              command: php artisan worker --queue=default #example
