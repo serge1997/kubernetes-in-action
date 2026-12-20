@@ -7,14 +7,15 @@ spec:
   selector:
     matchLabels:
       app: nodeapp
-    template:
-      metadata:
-        labels:
-          app: nodeapp
-      spec:
-        containers:
-          - name: nodeapp
-            image: serge1997/nodeapp.1.0
-            ports:
-              - containerPort: 3005
-                protocol: TCP
+  template:
+    metadata:
+      labels:
+        app: nodeapp
+    spec:
+      containers:
+        - name: nodeapp
+          image: serge1997/nodeapp:multi
+          ports:
+            - name: http
+              containerPort: 3005
+              protocol: TCP

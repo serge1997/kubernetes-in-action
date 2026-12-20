@@ -5,7 +5,8 @@ metadata:
 spec:
   containers:
     - name: nodeapp
-      image: serge1997/nodeapp:1.0
+      image: nginx:latest
       ports:
-        containerPost: 3005
-        protocol: TCP
+        - name: http
+          containerPort: 3005
+          protocol: TCP

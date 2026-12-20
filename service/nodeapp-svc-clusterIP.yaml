@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nodeapp
+spec:
+ # without type the default is ClusterIP service
+ # so this service is clusterIP 
+  selector:
+    app: nodeapp
+  ports:
+    - name: http
+      targetPort: 3005
