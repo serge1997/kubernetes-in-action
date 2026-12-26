@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-nodeapp
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: nodeapp
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nodeapp
+                port:
+                  number: 80
+    - host: svc-headless
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: svc-headless
+                port:
+                  number: 80
