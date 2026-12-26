@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-headless
+spec:
+  clusterIP: None #headless svc
+  selector:
+    app: nginx-svr
+  ports:
+    - port: 80
+      targetPort: 80
