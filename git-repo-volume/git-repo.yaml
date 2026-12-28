@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: git-repo
+spec:
+  volumes:
+    - name: html
+      emptyDir: {}
+  initContainers:
+    - name: git-clone
+      image: alpine/git
+      args:
+        - clone
+        - --depth=1
+        - --branch=main
+        - https://github.com/serge1997/k8s-git-repo-example.git
+        - /repo
+      volumeMounts:
+        - name: html
+          mountPath: /repo
+  containers:
+    - name: nginx-web-server
+      image: nginx:latest
+      volumeMounts:
+        - name: html
+          mountPath: /usr/share/nginx/html
+      ports:
+        - name: http
+          containerPort: 80
+
