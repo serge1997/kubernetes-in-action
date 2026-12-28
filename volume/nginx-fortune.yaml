@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-fortune
+  labels:
+    app: nginx-fortune
+spec:
+  volumes:
+    - name: fortune-nginx
+      emptyDir: {}
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - name: http
+          containerPort: 80
+      volumeMounts:
+        - name: fortune-nginx
+          mountPath: /usr/share/nginx/html/
+    - name: fortune
+      image: docker.io/library/fortuneloop:latest
+      imagePullPolicy: Never #image is local
+      volumeMounts:
+        - name: fortune-nginx
+          mountPath: /var/htdocs/
+
