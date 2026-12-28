@@ -9,4 +9,5 @@ spec:
     app: nodeapp
   ports:
     - name: http
+      port: 80
       targetPort: 3005
