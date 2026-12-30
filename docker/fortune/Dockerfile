@@ -1,4 +1,4 @@
 FROM ubuntu:latest
 RUN apt-get update; apt-get install -y fortune
-COPY fortuneloop.sh /fortuneloop.sh
-ENTRYPOINT ["./fortuneloop.sh"]
+COPY fortuneloop-arg.sh /fortuneloop-arg.sh
+ENTRYPOINT ["./fortuneloop-arg.sh"]
